@@ -12,7 +12,7 @@
     --background-color-navigation: #970000;
     --color-rød: #970000;
     --color-cream: #e4dad0;
-    --color-grøn: #00771a;
+    --color-grøn: #006614;
     --color-gul: #ffcc2f;
     --color-white: #ffffff;
     --color-dark: #111111;
@@ -55,9 +55,9 @@ body {
 /* Navigation */
 .navigation {
     width: var(--width-full);
-    height: 120px;
+    height: 90px;
     background-color: var(--background-color-navigation);
-    padding: 20px 50px 20px 120px;
+    padding: 20px 50px 10px 120px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -65,6 +65,13 @@ body {
     top: 0;
     left: 0;
     z-index: 10;
+}
+
+a:focus,
+button:focus,
+input:focus {
+    outline: 3px solid rgb(1, 1, 1);
+    outline-offset: 3px;
 }
 
 .menu-container ul {
@@ -88,6 +95,9 @@ body {
 
 .hamburger-menu {
     display: block;
+    margin-left: auto;
+    background: none;
+    border: none;
     color: var(--color-white);
     font-size: 55px;
     cursor: pointer;
@@ -108,12 +118,15 @@ body {
     background-color: var(--color-rød);
     box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
     transform: translateX(110%);
+    /* Skjulte links skal ikke kunne vælges med tastaturet */
+    visibility: hidden;
     z-index: 1000;
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, visibility 0.3s;
 }
 
 .mobile-menu.open {
     transform: translateX(0);
+    visibility: visible;
 }
 
 .mobile-menu ul li {
@@ -141,10 +154,22 @@ body {
 }
 
 .ribbon_actors {
-    margin-top: 220px;
+    margin-top: 190px;
 }
 
-.ribbon h1 {
+.page_title {
+    display: none;
+}
+
+.intro {
+    width: var(--width-12col);
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 20px;
+    line-height: 30px;
+}
+
+.ribbon h2 {
     font-size: 50px;
     font-weight: 400;
 }
@@ -182,9 +207,7 @@ body {
     
 }
 
-/* Den lodrette streg i midten */
 .people_column:last-child {
-    border-left: 5px solid var(--color-dark);
     padding-left: 126px;
 }
 
@@ -210,18 +233,78 @@ body {
     font-size: 12px;
 }
 
-.people_block_text h2 {
+.people_block_text h3 {
     width: 348px;
     font-size: 25px;
     font-weight: 400;
     white-space: nowrap;
-    border-bottom: 5px solid var(--color-dark);
+    border-bottom: 3px solid var(--color-dark);
     padding-bottom: 5px;
     margin-bottom: 10px;
 }
 
 .people_block_text p {
     font-size: 20px;
+}
+
+
+/* Tilgængelighed */
+.site_header {
+    position: absolute;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: var(--grid-gap);
+}
+
+.skip_link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    z-index: 2000;
+    padding: 10px 15px;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+}
+
+.skip_link:focus {
+    top: 10px;
+}
+
+.visually_hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.menu_close {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.mobile-menu button:focus {
+    outline-color: var(--color-white);
+}
+
+
+/* Hvid fokusramme på de røde baggrunde */
+.navigation a:focus,
+.navigation button:focus,
+.mobile-menu a:focus,
+.footer a:focus {
+    outline-color: var(--color-white);
 }
 
 
@@ -266,6 +349,11 @@ body {
     align-items: center;
 }
 
+.footer_socials_item a {
+    display: flex;
+    align-items: center;
+}
+
 .footer_socials_item span {
     display: flex;
     font-size: 50px;
@@ -301,4 +389,540 @@ body {
     align-items: flex-end;
     gap: 3px;
     font-size: 20px;
+}
+
+/* Mindre skærme */
+@media (width <=1240px) {
+    :root {
+        --width-12col: 92%;
+    }
+
+    .navigation {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .footer_socials {
+        font-size: 22px;
+    }
+
+    .footer_socials_item span {
+        font-size: 36px;
+        margin-right: 20px;
+    }
+
+    .footer_logos img {
+        max-width: 100%;
+    }
+
+    .footer_logo_skarntyden {
+        width: 220px;
+    }
+
+    .footer_navigation {
+        font-size: 16px;
+    }
+
+    .people_column:last-child {
+        padding-left: 30px;
+    }
+
+    .board .people_column {
+        padding-bottom: 40px;
+    }
+
+    .people_block_text h3 {
+        width: auto;
+        white-space: normal;
+        font-size: 20px;
+    }
+
+    .people_block_text p {
+        font-size: 17px;
+    }
+
+    .people_block_image {
+        flex-shrink: 0;
+    }
+
+    .people_block_text {
+        flex: 1;
+        padding-right: 15px;
+    }
+}
+
+
+/* Telefon - efter Figma designet (402px) */
+@media (width <=768px) {
+    :root {
+        --width-12col: calc(100% - 30px);
+    }
+
+    /* Navigation */
+    .navigation {
+        height: 60px;
+        padding: 0 27px 0 15px;
+    }
+
+    .menu-container ul {
+        gap: 12px;
+    }
+
+    .menu-container a {
+        display: block;
+        padding: 6px 0;
+        font-size: 12px;
+    }
+
+    .hamburger-menu {
+        font-size: 34px;
+    }
+
+    /* Bånd med skygge, der følger hakkerne */
+    .ribbon {
+        position: relative;
+        isolation: isolate;
+        background: none;
+        clip-path: none;
+        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+    }
+
+    .ribbon::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-rød);
+        clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    }
+
+    /* Footer */
+    .footer {
+        height: auto;
+        padding: 15px 0 21px;
+    }
+
+    .footer_content {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        row-gap: 94px;
+    }
+
+    .footer_socials {
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .footer_socials_item span {
+        font-size: 24px;
+        margin-right: 4px;
+    }
+
+    .footer_logos {
+        /* Musikhuset øverst på telefon */
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        align-items: flex-end;
+        gap: 43px;
+        padding-top: 2px;
+    }
+
+    .footer_logo_skarntyden {
+        width: 90px;
+        height: 16px;
+    }
+
+    .footer_logo_musikhuset {
+        width: 90px;
+        height: 30px;
+    }
+
+    .footer_navigation {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+    }
+
+    .footer_navigation a:nth-child(2) {
+        order: 1;
+    }
+
+    /* Overskrift og bånd */
+    .page_title {
+        display: block;
+        margin-top: 87px;
+        text-align: center;
+        font-size: 25px;
+        line-height: 30px;
+    }
+
+    .ribbon {
+        height: 50px;
+        margin-top: 57px;
+    }
+
+    .ribbon_actors {
+        margin-top: 19px;
+    }
+
+    .ribbon h2 {
+        font-size: 25px;
+    }
+
+    .intro {
+        display: none;
+    }
+
+    /* People Section */
+    .people {
+        grid-template-columns: 100%;
+    }
+
+    .actors {
+        margin-top: 52px;
+        row-gap: 80px;
+    }
+
+    .board {
+        margin-top: 39px;
+        row-gap: 71px;
+    }
+
+    .actors .people_column,
+    .board .people_column {
+        padding: 0;
+    }
+
+    .actors .people_column {
+        gap: 80px;
+    }
+
+    .board .people_column {
+        gap: 71px;
+    }
+
+    .people_column:last-child {
+        border-left: none;
+    }
+
+    .people_block {
+        align-items: flex-start;
+    }
+
+    .people_block_image {
+        flex-shrink: 0;
+        width: 106px;
+        height: 106px;
+    }
+
+    .people_block_text {
+        padding: 37px 0 0;
+        /* Plads til de lange navne og roller */
+        margin-right: -14px;
+    }
+
+    .people_block_text h3 {
+        width: auto;
+        white-space: normal;
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 16px;
+        font-size: 23px;
+        line-height: 28px;
+    }
+
+    .people_block_text p {
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    /* Navne på to linjer */
+    .people_block_long .people_block_text {
+        padding-top: 20px;
+    }
+
+    .people_block_long h3 {
+        max-width: 240px;
+        margin-bottom: 2px;
+        line-height: 31px;
+    }
+
+    .footer {
+        margin-top: 61px;
+    }
+}
+
+/* Brugervenlighed på telefon: større tekst og trykflader */
+@media (width <=768px) {
+    .navigation {
+        padding-right: 22px;
+    }
+
+    /* Links ligger i burgermenuen på telefon */
+    .menu-container {
+        display: none;
+    }
+
+    .hamburger-menu {
+        padding: 5px;
+        font-size: 34px;
+    }
+
+    .footer_content {
+        row-gap: 24px;
+    }
+
+    .footer_socials {
+        gap: 0;
+        font-size: 14px;
+    }
+
+    .footer_socials_item a {
+        min-height: 44px;
+    }
+
+    .footer_socials_item span {
+        margin-right: 8px;
+    }
+
+    .footer_logos {
+        gap: 12px;
+        padding-top: 0;
+    }
+
+    .footer_logos a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .footer_navigation {
+        flex-wrap: wrap;
+        gap: 0 12px;
+        font-size: 13px;
+    }
+
+    .footer_navigation a {
+        padding: 14px 0;
+    }
+
+    /* Kortere side: mindre luft mellem personerne */
+    .actors {
+        margin-top: 20px;
+        row-gap: 28px;
+    }
+
+    .board {
+        margin-top: 20px;
+        row-gap: 28px;
+    }
+
+    .actors .people_column,
+    .board .people_column {
+        gap: 28px;
+    }
+
+    .ribbon {
+        margin-top: 40px;
+    }
+
+    .ribbon_actors {
+        margin-top: 19px;
+    }
+
+    .people_block {
+        align-items: center;
+    }
+
+    .people_block_text,
+    .people_block_long .people_block_text {
+        padding-top: 0;
+    }
+
+    .people_block_text h3 {
+        font-size: min(23px, 5.8vw);
+        margin-bottom: 6px;
+    }
+
+    .footer {
+        margin-top: 40px;
+    }
+}
+
+/* 12 kolonne grid - computer og tablet */
+@media (width > 768px) {
+
+    /* Menuen flugter med gridets kanter */
+    .navigation {
+        padding-left: calc((100% - var(--width-12col)) / 2);
+        padding-right: calc((100% - var(--width-12col)) / 2);
+    }
+
+    .footer_content {
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: var(--grid-gap);
+    }
+
+    .footer_socials,
+    .footer_logos,
+    .footer_navigation {
+        grid-column: span 4;
+    }
+
+    .people {
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: 0;
+    }
+
+    .people_column {
+        grid-column: span 6;
+    }
+}
+
+/* Personerne midt i hver deres 6 kolonner */
+@media (width > 1240px) {
+    .people_column,
+    .people_column:last-child {
+        align-items: center;
+        padding-left: 0;
+    }
+}
+
+/* Footer på telefon - samme opbygning som på computer */
+@media (width <=768px) {
+    .footer {
+        padding: 25px 0;
+    }
+
+    .footer_content {
+        grid-template-columns: auto auto auto;
+        justify-content: space-between;
+        align-items: center;
+        row-gap: 0;
+    }
+
+    .footer_socials {
+        font-size: 13px;
+    }
+
+    .footer_logos {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .footer_logo_skarntyden {
+        width: min(110px, 28vw);
+        height: 20px;
+    }
+
+    .footer_logo_musikhuset {
+        width: min(100px, 26vw);
+        height: 33px;
+    }
+
+    .footer_navigation {
+        grid-column: auto;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 0;
+        font-size: 12px;
+    }
+
+    .footer_navigation a {
+        padding: 10px 0;
+    }
+
+    .footer_navigation a:nth-child(2) {
+        order: 0;
+    }
+}
+
+/* Logoer i footeren: samme bredde og centreret over hinanden */
+.footer .footer_logos {
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer .footer_logos img {
+    width: 260px;
+    height: auto;
+}
+
+@media (width <=1240px) {
+    .footer .footer_logos img {
+        width: 210px;
+    }
+}
+
+@media (width <=768px) {
+    .footer .footer_content {
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .footer .footer_logos {
+        gap: 4px;
+    }
+
+    .footer .footer_logos img {
+        width: min(150px, 37vw);
+        max-width: none;
+    }
+
+    .footer .footer_navigation {
+        justify-self: end;
+        font-size: 12px;
+        text-align: right;
+    }
+}
+
+/* Burgerikonet skifter fra hvid til gul */
+.hamburger-menu {
+    transition: 0.3s;
+}
+
+.hamburger-menu:hover {
+    color: var(--color-gul);
+}
+
+/* Krydset i menuen skifter fra hvid til gul */
+.menu_close {
+    transition: 0.3s;
+}
+
+.menu_close:hover {
+    color: var(--color-gul);
+}
+
+/* Skattekisten står oven på footeren */
+.footer {
+    position: relative;
+}
+
+.footer_treasure {
+    position: absolute;
+    right: 20px;
+    bottom: 100%;
+    width: 240px;
+    height: auto;
+    /* Overlap, så den ser ud til at hvile på footeren */
+    transform: translateY(50px);
+    pointer-events: none;
+}
+
+@media (width <=768px) {
+    .footer_treasure {
+        right: 0;
+        width: 130px;
+        transform: translateY(27px);
+    }
+
+    footer.footer {
+        margin-top: 140px;
+    }
 }

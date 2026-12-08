@@ -1,10 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Om os</title>
+    <title>Skuespillere og bestyrelse – Robin Hood | Skarntyden</title>
+    <meta name="description"
+        content="Mød skuespillerne i teaterforestillingen Robin Hood og bestyrelsen i Skarntyden. Se hvem der spiller Robin Hood, Lady Marian og Lille John.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TheaterEvent",
+                "name": "Robin Hood",
+                "startDate": "2027-07-17T18:00:00+02:00",
+                "location": {
+                    "@type": "PerformingArtsTheater",
+                    "name": "Musikhuset Esbjerg",
+                    "address": "Havnegade 18, 6700 Esbjerg"
+                },
+                "performer": [
+                { "@type": "Person", "name": "Alexander Hansen" },
+                { "@type": "Person", "name": "Lisa Olesen" },
+                { "@type": "Person", "name": "Karl Frederiksen" },
+                { "@type": "Person", "name": "Frederik Skovlund" },
+                { "@type": "Person", "name": "Tobias Ingeman" },
+                { "@type": "Person", "name": "Jakob Jensen" },
+                { "@type": "Person", "name": "Tom Barneson" },
+                { "@type": "Person", "name": "David Aalgaard" },
+                { "@type": "Person", "name": "Kristian Hededal" },
+                { "@type": "Person", "name": "Flemming Rasmussen" }
+                ]
+            },
+            {
+                "@type": "Organization",
+                "name": "Skarntyden",
+                "url": "https://eatskarntyden.dk",
+                "member": [
+                    { "@type": "OrganizationRole", "roleName": "Formand", "member": { "@type": "Person", "name": "Thomas Boulund Meng Hansen" } },
+                    { "@type": "OrganizationRole", "roleName": "Næstformand", "member": { "@type": "Person", "name": "Silja Juel-Byriel" } },
+                    { "@type": "OrganizationRole", "roleName": "Kasserer", "member": { "@type": "Person", "name": "Linea Papsø Andersen" } },
+                    { "@type": "OrganizationRole", "roleName": "Bestyrelsesmedlem", "member": { "@type": "Person", "name": "Bjarne Fugleberg" } },
+                    { "@type": "OrganizationRole", "roleName": "Bestyrelsesmedlem", "member": { "@type": "Person", "name": "Ida Ballegaard" } },
+                    { "@type": "OrganizationRole", "roleName": "Suppleant", "member": { "@type": "Person", "name": "Henrik Boulund Meng Hansen" } },
+                    { "@type": "OrganizationRole", "roleName": "Suppleant", "member": { "@type": "Person", "name": "Kim Kamstrup" } }
+                ]
+            }
+        ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Metamorphous&display=swap"
@@ -14,282 +59,306 @@
 
 <body>
 
+    <a class="skip_link" href="#indhold">Spring til indhold</a>
+
     <div class="container">
         <!-- Navigation -->
-        <nav class="navigation">
-            <div class="menu-container">
-                <ul>
-                    <li><a href="index.html">Startside</a></li>
-                    <li><a href="omos.html">Om os</a></li>
-                </ul>
-            </div>
-            <div class="hamburger-menu">
-                <span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512">
-                        <path d="M0 0h512v512H0z" fill="none" />
-                        <path fill="currentColor" d="M32 112v24h448v-24zm0 132v24h448v-24zm0 132v24h448v-24z" />
-                    </svg>
-                </span>
-            </div>
-        </nav>
+        <header class="site_header">
+            <nav class="navigation" aria-label="Hovedmenu">
+                <div class="menu-container">
+                    <ul>
+                        <li><a href="index.html">Startside</a></li>
+                        <li><a href="omos.html" aria-current="page">Om os</a></li>
+                    </ul>
+                </div>
+                <button class="hamburger-menu" type="button" aria-label="Åbn menu" aria-expanded="false"
+                    aria-controls="mobilmenu">
+                    <span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512"
+                            aria-hidden="true" focusable="false">
+                            <path d="M0 0h512v512H0z" fill="none" />
+                            <path fill="currentColor" d="M32 112v24h448v-24zm0 132v24h448v-24zm0 132v24h448v-24z" />
+                        </svg>
+                    </span>
+                </button>
+            </nav>
 
-        <div class="mobile-menu">
-            <ul>
-                <li><a class="menu-item" href="index.html">Startside</a></li>
-                <li><a class="menu-item" href="omos.html">Om os</a></li>
-            </ul>
-        </div>
+            <nav class="mobile-menu" id="mobilmenu" aria-label="Udskydelig menu">
+                <button class="menu_close" type="button" aria-label="Luk menu">&times;</button>
+                <ul>
+                    <li><a class="menu-item" href="index.html">Startside</a></li>
+                    <li><a class="menu-item" href="omos.html" aria-current="page">Om os</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="indhold">
+        <h1 class="visually_hidden">Skuespillerne i Robin Hood og bestyrelsen i Skarntyden</h1>
 
         <!-- Actors Section -->
-        <section class="ribbon ribbon_actors">
-            <h1>Skuespillerne</h1>
-        </section>
+        <p class="page_title" aria-hidden="true">Om os:</p>
 
-        <section class="people actors">
+        <div class="ribbon ribbon_actors">
+            <h2>Skuespillerne</h2>
+        </div>
+
+        <p class="intro">Mød holdet bag teaterforestillingen Robin Hood, som har premiere i Musikhuset Esbjerg den 17.
+            juli 2027.</p>
+
+        <section class="people actors" aria-label="Skuespillerne">
             <div class="people_column">
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/alexander.png" alt="Alexander Hansen">
+                        <img src="img/alexander.webp" alt="Alexander Hansen, der spiller Robin Hood" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Alexander Hansen</h2>
+                        <h3>Alexander Hansen</h3>
                         <p>Robin Hood</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/lisa.png" alt="Lisa Olesen">
+                        <img src="img/lisa.webp" alt="Lisa Olesen, der spiller Lady Marian" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Lisa Olesen</h2>
+                        <h3>Lisa Olesen</h3>
                         <p>Lady Marian</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/karl.png" alt="Karl Frederiksen">
+                        <img src="img/karl.webp" alt="Karl Frederiksen, der spiller Lille John" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Karl Frederiksen</h2>
+                        <h3>Karl Frederiksen</h3>
                         <p>Lille John</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/frederik.png" alt="Frederik Skovlund">
+                        <img src="img/frederik.webp" alt="Frederik Skovlund, der spiller Broder Tuck" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Frederik Skovlund</h2>
+                        <h3>Frederik Skovlund</h3>
                         <p>Broder Tuck</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/tobias.png" alt="Tobias Ingeman">
+                        <img src="img/tobias.webp" alt="Tobias Ingeman, der spiller Sheriffen af Nottingham" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Tobias Ingeman</h2>
+                        <h3>Tobias Ingeman</h3>
                         <p>Sheriffen af Nottingham</p>
                     </div>
-                </div>
+                </article>
 
             </div>
 
             <div class="people_column">
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/jakob.png" alt="Jakob Jensen">
+                        <img src="img/jakob.webp" alt="Jakob Jensen, der spiller Prins John" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Jakob Jensen</h2>
+                        <h3>Jakob Jensen</h3>
                         <p>Prins John</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/tom.png" alt="Tom Barneson">
+                        <img src="img/tom.webp" alt="Tom Barneson, der spiller Kong Richard Løvehjerte" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Tom Barneson</h2>
+                        <h3>Tom Barneson</h3>
                         <p>Kong Richard Løvehjerte</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/david.png" alt="David Aalgaard">
+                        <img src="img/david.webp" alt="David Aalgaard, der spiller Will Scarlet" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>David Aalgaard</h2>
+                        <h3>David Aalgaard</h3>
                         <p>Will Scarlet</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/kristian.png" alt="Kristian Hededal">
+                        <img src="img/kristian.webp" alt="Kristian Hededal, der spiller Munch, Møllerens søn" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Kristian Hededal</h2>
+                        <h3>Kristian Hededal</h3>
                         <p>Munch, Møllerens søn</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/flemming.png" alt="Flemming Rasmussen">
+                        <img src="img/flemming.webp" alt="Flemming Rasmussen, der spiller Alan-A-Dale, fortæller" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Flemming Rasmussen</h2>
+                        <h3>Flemming Rasmussen</h3>
                         <p>Alan-A-Dale, fortæller</p>
                     </div>
-                </div>
+                </article>
 
             </div>
         </section>
 
         <!-- Board Section -->
-        <section class="ribbon">
-            <h1>Bestyrelse</h1>
-        </section>
+        <div class="ribbon">
+            <h2>Bestyrelse</h2>
+        </div>
 
-        <section class="people board">
+        <section class="people board" aria-label="Bestyrelsen">
             <div class="people_column">
 
-                <div class="people_block">
+                <article class="people_block people_block_long">
                     <div class="people_block_image">
-                        <img src="img/thomas.jpg" alt="Thomas Boulund Meng Hansen">
+                        <img src="img/thomas.webp" alt="Portræt af Thomas Boulund Meng Hansen" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Thomas Boulund Meng Hansen</h2>
+                        <h3>Thomas Boulund Meng Hansen</h3>
                         <p>Formand</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/silja.jpg" alt="Silja Juel-Byriel">
+                        <img src="img/silja.webp" alt="Portræt af Silja Juel-Byriel" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Silja Juel-Byriel</h2>
+                        <h3>Silja Juel-Byriel</h3>
                         <p>Næstformand</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block people_block_long">
                     <div class="people_block_image">
-                        <img src="img/linea.jpg" alt="Linea Papsø Andersen">
+                        <img src="img/linea.webp" alt="Portræt af Linea Papsø Andersen" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Linea Papsø Andersen</h2>
+                        <h3>Linea Papsø Andersen</h3>
                         <p>Kasserer</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/bjarne.jpg" alt="Bjarne Fugleberg">
+                        <img src="img/bjarne.webp" alt="Portræt af Bjarne Fugleberg" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Bjarne Fugleberg</h2>
+                        <h3>Bjarne Fugleberg</h3>
                         <p>Bestyrelsesmedlem</p>
                     </div>
-                </div>
+                </article>
 
             </div>
 
             <div class="people_column">
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/ida.jpg" alt="Ida Ballegaard">
+                        <img src="img/ida.webp" alt="Portræt af Ida Ballegaard" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Ida Ballegaard</h2>
+                        <h3>Ida Ballegaard</h3>
                         <p>Bestyrelsesmedlem</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block people_block_long">
                     <div class="people_block_image">
-                        <img src="img/henrik.jpg" alt="Henrik Boulund Meng Hansen">
+                        <img src="img/henrik.webp" alt="Portræt af Henrik Boulund Meng Hansen" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Henrik Boulund Meng Hansen</h2>
+                        <h3>Henrik Boulund Meng Hansen</h3>
                         <p>Suppleant</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="people_block">
+                <article class="people_block">
                     <div class="people_block_image">
-                        <img src="img/kim.jpg" alt="Kim Kamstrup">
+                        <img src="img/kim.webp" alt="Portræt af Kim Kamstrup" width="220" height="220" loading="lazy">
                     </div>
                     <div class="people_block_text">
-                        <h2>Kim Kamstrup</h2>
+                        <h3>Kim Kamstrup</h3>
                         <p>Suppleant</p>
                     </div>
-                </div>
+                </article>
 
             </div>
         </section>
+
+        </main>
 
         <!-- Footer -->
         <footer class="footer">
+            <img src="img/kiste.webp" alt="" class="footer_treasure" width="560" height="510" loading="lazy">
             <div class="footer_content">
 
                 <div class="footer_socials">
                     <div class="footer_socials_item">
-                        <span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <a href="#">
+                            <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path fill="currentColor" d="M23.5 6.507a2.8 2.8 0 0 0-.766-1.27a3.05 3.05 0 0 0-1.338-.742C19.518 4 11.994 4 11.994 4a77 77 0 0 0-9.39.47a3.16 3.16 0 0 0-1.338.76c-.37.356-.638.795-.778 1.276A29 29 0 0 0 0 12c-.012 1.841.151 3.68.488 5.494c.137.479.404.916.775 1.269s.833.608 1.341.743c1.903.494 9.39.494 9.39.494a77 77 0 0 0 9.402-.47a3.05 3.05 0 0 0 1.338-.742a2.8 2.8 0 0 0 .765-1.27A28.4 28.4 0 0 0 24 12.023a26.6 26.6 0 0 0-.5-5.517M9.602 15.424V8.577l6.26 3.424z" />
                             </svg>
                         </span>
-                        <a href="#">YouTube</a>
+                            YouTube
+                        </a>
                     </div>
                     <div class="footer_socials_item">
-                        <span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <a href="#">
+                            <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path fill="currentColor" fill-rule="evenodd" d="M7.465 1.066C8.638 1.012 9.012 1 12 1s3.362.013 4.534.066s1.972.24 2.672.511c.733.277 1.398.71 1.948 1.27c.56.549.992 1.213 1.268 1.947c.272.7.458 1.5.512 2.67C22.988 8.639 23 9.013 23 12s-.013 3.362-.066 4.535c-.053 1.17-.24 1.97-.512 2.67a5.4 5.4 0 0 1-1.268 1.949c-.55.56-1.215.992-1.948 1.268c-.7.272-1.5.458-2.67.512c-1.174.054-1.548.066-4.536.066s-3.362-.013-4.535-.066c-1.17-.053-1.97-.24-2.67-.512a5.4 5.4 0 0 1-1.949-1.268a5.4 5.4 0 0 1-1.269-1.948c-.271-.7-.457-1.5-.511-2.67C1.012 15.361 1 14.987 1 12s.013-3.362.066-4.534s.24-1.972.511-2.672a5.4 5.4 0 0 1 1.27-1.948a5.4 5.4 0 0 1 1.947-1.269c.7-.271 1.5-.457 2.67-.511m8.98 1.98c-1.16-.053-1.508-.064-4.445-.064s-3.285.011-4.445.064c-1.073.049-1.655.228-2.043.379c-.513.2-.88.437-1.265.822a3.4 3.4 0 0 0-.822 1.265c-.151.388-.33.97-.379 2.043c-.053 1.16-.064 1.508-.064 4.445s.011 3.285.064 4.445c.049 1.073.228 1.655.379 2.043c.176.477.457.91.822 1.265c.355.365.788.646 1.265.822c.388.151.97.33 2.043.379c1.16.053 1.507.064 4.445.064s3.285-.011 4.445-.064c1.073-.049 1.655-.228 2.043-.379c.513-.2.88-.437 1.265-.822c.365-.355.646-.788.822-1.265c.151-.388.33-.97.379-2.043c.053-1.16.064-1.508.064-4.445s-.011-3.285-.064-4.445c-.049-1.073-.228-1.655-.379-2.043c-.2-.513-.437-.88-.822-1.265a3.4 3.4 0 0 0-1.265-.822c-.388-.151-.97-.33-2.043-.379m-5.85 12.345a3.669 3.669 0 0 0 4-5.986a3.67 3.67 0 1 0-4 5.986M8.002 8.002a5.654 5.654 0 1 1 7.996 7.996a5.654 5.654 0 0 1-7.996-7.996m10.906-.814a1.337 1.337 0 1 0-1.89-1.89a1.337 1.337 0 0 0 1.89 1.89" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <a href="#">Instagram</a>
+                            Instagram
+                        </a>
                     </div>
                     <div class="footer_socials_item">
-                        <span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <a href="#">
+                            <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path fill="currentColor" fill-rule="evenodd" d="M0 12.067C0 18.034 4.333 22.994 10 24v-8.667H7V12h3V9.333c0-3 1.933-4.666 4.667-4.666c.866 0 1.8.133 2.666.266V8H15.8c-1.467 0-1.8.733-1.8 1.667V12h3.2l-.533 3.333H14V24c5.667-1.006 10-5.966 10-11.933C24 5.43 18.6 0 12 0S0 5.43 0 12.067" clip-rule="evenodd" />
                             </svg>
                         </span>
-                        <a href="#">Facebook</a>
+                            Facebook
+                        </a>
                     </div>
                 </div>
 
                 <div class="footer_logos">
                     <a href="https://eatskarntyden.dk">
-                        <img src="img/logo.png" alt="Skarntyden" class="footer_logo_skarntyden">
+                        <img src="img/logo.png" alt="Skarntydens hjemmeside" class="footer_logo_skarntyden" width="651" height="118" loading="lazy">
                     </a>
                     <a href="https://mhe.dk">
-                        <img src="img/logo-neg.svg" alt="Musikhuset Esbjerg" class="footer_logo_musikhuset">
+                        <img src="img/logo-neg.svg" alt="Musikhuset Esbjergs hjemmeside" class="footer_logo_musikhuset" width="197" height="65" loading="lazy">
                     </a>
                 </div>
 
-                <div class="footer_navigation">
+                <nav class="footer_navigation" aria-label="Om foreningen">
                     <a href="#">Rammer &amp; Regnskab</a>
                     <a href="#">Persondata</a>
                     <a href="#">Strategi &amp; Vision</a>
-                </div>
+                </nav>
 
             </div>
         </footer>
 
     </div>
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 </body>
 
 </html>
