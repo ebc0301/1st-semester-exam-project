@@ -115,80 +115,88 @@
         </header>
 
         <main id="indhold">
-        <!-- Hero Section -->
-        <section class="hero">
-            <h1 class="hero_title">
-                <img src="img/logo.png" alt="Skarntyden" width="651" height="118">
-                <span>PRÆSENTERER:</span>
-                <span class="visually_hidden">Robin Hood – teaterforestilling for hele familien i Esbjerg</span>
-            </h1>
+            <!-- Hero Section -->
+            <section class="hero">
+                <!-- Pynt i baggrunden (tom alt-tekst, fordi de kun er pynt) -->
+                <img src="img/bue-og-pil.webp" alt="" class="watermark watermark_bow">
+                <img src="img/skydeskive.webp" alt="" class="watermark watermark_target">
 
-            <div class="hero_poster">
-                <img src="img/plakat.webp" width="1006" height="1424" fetchpriority="high"
-                    alt="Plakat for teaterforestillingen Robin Hood: skov med skattekiste og skydeskive">
-            </div>
-        </section>
+                <h1 class="hero_title">
+                    <img src="img/logo.png" alt="Skarntyden" width="651" height="118">
+                    <span>PRÆSENTERER:</span>
+                    <span class="visually_hidden">Robin Hood – teaterforestilling for hele familien i Esbjerg</span>
+                </h1>
 
-        <!-- Ribbon Section -->
-        <section class="ribbon" aria-label="Billetter">
-            <div class="ribbon_text">
-                <p>For hele familien - fra 6 år</p>
-            </div>
-            <div class="ribbon_line"></div>
-            <div class="ribbon_button">
-                <a href="https://mhe.dk">Køb Billetter</a>
-            </div>
-        </section>
-
-        <!-- Content Area -->
-        <div class="content_area">
-            <section class="content_area_info" aria-labelledby="praktisk">
-                <h2 class="visually_hidden" id="praktisk">Video og praktisk information</h2>
-                <div class="content_area_image">
-                    <video src="video/video.webm" controls preload="none" poster="img/video-forside.webp"
-                        aria-label="Video om forestillingen Robin Hood">
-                        <a href="video/video.webm">Hent videoen om Robin Hood</a>
-                    </video>
-                </div>
-
-                <div class="content_area_info_text">
-                    <p><span class="underline">Premiere:</span><br>
-                        <time datetime="2027-07-17">17.07.2027</time></p>
-                    <p>Dørene<br>
-                        åbner: <time datetime="17:30">17:30</time><br>
-                        Start: <time datetime="18:00">18:00</time></p>
-                    <address>Musikhuset<br>
-                        Esbjerg<br>
-                        Havnegade 18<br>
-                        6700 Esbjerg</address>
-                    <p><a class="map_link" href="https://www.google.com/maps/search/?api=1&amp;query=Musikhuset+Esbjerg%2C+Havnegade+18">Find vej til<br>
-                        Musikhuset<br>
-                        Esbjerg</a></p>
+                <div class="hero_poster">
+                    <img src="img/plakat.webp" width="1006" height="1424" fetchpriority="high"
+                        alt="Plakat for teaterforestillingen Robin Hood: skov med skattekiste og skydeskive">
                 </div>
             </section>
 
-            <article class="content_area_text">
-                <h2>Folkehelten i Sherwoodskoven:</h2>
-                <p>Robin Hood er en legendarisk fredløs, der holder til i Sherwoodskoven sammen med sine trofaste
-                    følgesvende som blandt andet Lille John og Broder Tuck.</p>
-                <p>I Nottingham hersker sheriffen med hård hånd. Han udnytter sin magt og opkræver urimelig høje
-                    skatter af de almindelige borgere.<br>
-                    Det får Robin Hood til at gøre modstand.</p>
-                <p>Han bliver kendt for at tage fra de rige og give til de fattige, og med sin dygtighed som
-                    bueskytte og med sine snedige planer udfordrer han gang på gang sheriffen og hans mænd.</p>
-                <p>Vi møder også Jomfru Marian der ejer kroen “Det Blå Vildsvin”.<br>
-                    Hun er både modig og selvstændig og deler Robins ønske om retfærdighed.<br>
-                    Mellem de to opstår der et særligt bånd, som udvikler sig til kærlighed.</p>
+            <!-- Ribbon Section -->
+            <div class="ribbon_shadow">
+                <section class="ribbon" aria-label="Billetter">
+                    <div class="ribbon_text">
+                        <p>For hele familien - fra 6 år</p>
+                    </div>
+                    <div class="ribbon_line"></div>
+                    <div class="ribbon_button">
+                        <a href="https://mhe.dk">Køb Billetter</a>
+                    </div>
+                </section>
+            </div>
 
-                <div class="content_area_link">
-                    <a href="omos.html">Til skuespillerne</a> <span aria-hidden="true">→</span>
+            <!-- Content Area -->
+            <div class="content_area">
+                <section class="content_area_info" aria-labelledby="praktisk">
+                    <h2 class="visually_hidden" id="praktisk">Video og praktisk information</h2>
+                    <div class="content_area_image">
+                        <video src="video/video.webm" controls preload="none" poster="img/video-forside.webp"
+                            aria-label="Video om forestillingen Robin Hood">
+                            <a href="video/video.webm">Hent videoen om Robin Hood</a>
+                        </video>
+                    </div>
+
+                    <div class="content_area_info_text">
+                        <p><span class="underline">Premiere:</span><br>
+                            <time datetime="2027-07-17">17.07.2027</time></p>
+                        <p>Dørene<br>
+                            åbner: <time datetime="17:30">17:30</time><br>
+                            Start: <time datetime="18:00">18:00</time></p>
+                        <address>Musikhuset<br>
+                            Esbjerg<br>
+                            Havnegade 18<br>
+                            6700 Esbjerg</address>
+                        <p><a class="map_link" href="https://www.google.com/maps/search/?api=1&amp;query=Musikhuset+Esbjerg%2C+Havnegade+18">Find vej til<br>
+                            Musikhuset<br>
+                            Esbjerg</a></p>
+                    </div>
+                </section>
+
+                <article class="content_area_text">
+                    <h2>Folkehelten i Sherwoodskoven:</h2>
+                    <p>Robin Hood er en legendarisk fredløs, der holder til i Sherwoodskoven sammen med sine trofaste
+                        følgesvende som blandt andet Lille John og Broder Tuck.</p>
+                    <p>I Nottingham hersker sheriffen med hård hånd. Han udnytter sin magt og opkræver urimelig høje
+                        skatter af de almindelige borgere.<br>
+                        Det får Robin Hood til at gøre modstand.</p>
+                    <p>Han bliver kendt for at tage fra de rige og give til de fattige, og med sin dygtighed som
+                        bueskytte og med sine snedige planer udfordrer han gang på gang sheriffen og hans mænd.</p>
+                    <p class="last_paragraph">Vi møder også Jomfru Marian der ejer kroen “Det Blå Vildsvin”.<br>
+                        Hun er både modig og selvstændig og deler Robins ønske om retfærdighed.<br>
+                        Mellem de to opstår der et særligt bånd, som udvikler sig til kærlighed.</p>
+
+                    <div class="content_area_link">
+                        <a href="omos.html">Til skuespillerne</a> <span aria-hidden="true">→</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- FAQ Section -->
+            <section class="faq" aria-labelledby="faq_titel">
+                <div class="faq_heading">
+                    <h2 id="faq_titel">Ofte stillede spørgsmål om Robin Hood</h2>
                 </div>
-            </article>
-        </div>
-
-        <!-- FAQ Section -->
-        <section class="faq" aria-labelledby="faq_titel">
-            <h2 id="faq_titel">Ofte stillede spørgsmål om Robin Hood</h2>
                 <article class="faq_item">
                     <h3>Hvornår har Robin Hood premiere?</h3>
                     <p>Robin Hood har premiere den 17. juli 2027. Forestillingen starter kl. 18.00.</p>
@@ -209,7 +217,7 @@
                     <h3>Hvem spiller Robin Hood?</h3>
                     <p>Alexander Hansen spiller rollen som Robin Hood, og Lisa Olesen spiller Lady Marian.</p>
                 </article>
-        </section>
+            </section>
 
         </main>
 
@@ -258,10 +266,10 @@
 
                 <div class="footer_logos">
                     <a href="https://eatskarntyden.dk">
-                        <img src="img/logo.png" alt="Skarntydens hjemmeside" class="footer_logo_skarntyden" width="651" height="118" loading="lazy">
+                        <img src="img/logo.png" alt="Skarntydens hjemmeside" width="651" height="118" loading="lazy">
                     </a>
                     <a href="https://mhe.dk">
-                        <img src="img/logo-neg.svg" alt="Musikhuset Esbjergs hjemmeside" class="footer_logo_musikhuset" width="197" height="65" loading="lazy">
+                        <img src="img/logo-neg.svg" alt="Musikhuset Esbjergs hjemmeside" width="197" height="65" loading="lazy">
                     </a>
                 </div>
 

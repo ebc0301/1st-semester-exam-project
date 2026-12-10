@@ -7,18 +7,14 @@
     --grid-gap: 10px;
     --padding-default: 20px;
 
-
     /* Colours */
-    --background-color-navigation: #981b1b;
     --color-rød: #981b1b;
     --color-cream: #e4dad0;
     --color-grøn: #006614;
     --color-gul: #ffcc2f;
     --color-white: #ededed;
     --color-dark: #111111;
-
 }
-
 
 * {
     margin: 0;
@@ -28,38 +24,73 @@
 
 body {
     width: var(--width-full);
-    /* 100% */
     font-family: "Metamorphous", serif;
     font-weight: 400;
-    font-style: normal;
     background-color: var(--color-cream);
     color: var(--color-dark);
     position: relative;
 }
 
-.container {
+.container,
+main {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: auto;
     gap: var(--grid-gap);
-    width: var(--width-full);
 }
 
-.hero,
-.ribbon,
-.content_area,
-.faq {
-    width: var(--width-12col);
-    margin: 0 auto;
+/* Fokusramme, så man kan se hvor man er med tastaturet */
+a:focus,
+button:focus {
+    outline: 3px solid var(--color-dark);
+    outline-offset: 3px;
+}
+
+/* Hvid fokusramme på de røde baggrunde */
+.navigation a:focus,
+.navigation button:focus,
+.mobile-menu a:focus,
+.mobile-menu button:focus,
+.footer a:focus {
+    outline-color: var(--color-white);
+}
+
+/* Linket til at springe til indhold for accessibility */
+.skip_link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    z-index: 2000;
+    padding: 10px 15px;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+}
+
+.skip_link:focus {
+    top: 10px;
+}
+
+/* Tekst der kun læses op af skærmlæsere */
+.visually_hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 
-/* Navigation */
+/*  Navigation  */
+.site_header {
+    position: absolute;
+}
+
 .navigation {
     width: var(--width-full);
     height: 90px;
-    background-color: var(--background-color-navigation);
-    padding: 20px 50px 10px 120px;
+    background-color: var(--color-rød);
+    /* Menuen flugter med indholdet på siden */
+    padding: 0 calc((100% - var(--width-12col)) / 2);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -67,13 +98,6 @@ body {
     top: 0;
     left: 0;
     z-index: 10;
-}
-
-a:focus,
-button:focus,
-input:focus {
-    outline: 3px solid rgb(1, 1, 1);
-    outline-offset: 3px;
 }
 
 .menu-container ul {
@@ -91,10 +115,6 @@ input:focus {
     transition: 0.3s;
 }
 
-.menu-container a:hover {
-    color: var(--color-gul);
-}
-
 .hamburger-menu {
     display: block;
     margin-left: auto;
@@ -103,28 +123,36 @@ input:focus {
     color: var(--color-white);
     font-size: 55px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .hamburger-menu span {
     display: flex;
 }
 
+.menu-container a:hover,
+.hamburger-menu:hover,
+.menu_close:hover {
+    color: var(--color-gul);
+}
+
+/* Menuen der glider ind fra højre */
 .mobile-menu {
     position: fixed;
     top: 0;
     right: 0;
-    height: 100%;
     width: 300px;
+    height: 100%;
     padding: var(--padding-default);
     background-color: var(--color-rød);
     box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
     transform: translateX(110%);
-    /* Skjulte links skal ikke kunne vælges med tastaturet */
     visibility: hidden;
     z-index: 1000;
     transition: transform 0.3s ease-in-out, visibility 0.3s;
 }
 
+/* Klassen "open" sættes på af JavaScript */
 .mobile-menu.open {
     transform: translateX(0);
     visibility: visible;
@@ -141,12 +169,26 @@ input:focus {
     font-size: 25px;
 }
 
+.menu_close {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-/* Hero Section */
+
+/*  Hero  */
 .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
 }
 
 .hero_title {
@@ -166,7 +208,7 @@ input:focus {
     object-fit: contain;
 }
 
-/* Ramme om plakat og video */
+/* Rammen til plakat og video */
 .hero_poster,
 .content_area_image {
     background-image: url("../img/ramme.png");
@@ -182,29 +224,59 @@ input:focus {
 
 .hero_poster img,
 .content_area_image video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
+}
+
+/* Vandmærker: bue og pil til venstre, skydeskive til højre */
+.watermark {
+    position: absolute;
+    bottom: 450px;
+    height: auto;
+    opacity: 0.12;
+    z-index: -1;
+}
+
+.watermark_bow {
+    left: 28px;
+    width: 16vw;
+    max-width: 220px;
+    transform: translateY(50%) rotate(-10deg);
+}
+
+.watermark_target {
+    right: 28px;
+    width: 12vw;
+    max-width: 170px;
+    transform: translateY(50%);
 }
 
 
-/* Ribbon Section */
+/* Bånd */
+.ribbon,
+.content_area,
+.faq {
+    width: var(--width-12col);
+    margin: 0 auto;
+}
+
 .ribbon {
-    display: grid;
-    grid-template-columns: 1fr 2px 1fr;
+    display: flex;
+    /* Lige stor afstand mellem tekst, streg og knap */
+    justify-content: space-evenly;
     align-items: center;
     height: 128px;
     margin-top: 32px;
     padding: 0 40px;
     background-color: var(--color-rød);
     color: var(--color-white);
+    /* Giver hakkerne i enderne */
     clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
 }
 
 .ribbon_text {
-    display: flex;
-    justify-content: center;
     font-size: 35px;
     white-space: nowrap;
 }
@@ -212,12 +284,9 @@ input:focus {
 .ribbon_line {
     width: 2px;
     height: 80px;
+    /* Stregen må ikke klemmes sammen på små skærme */
+    flex-shrink: 0;
     background-color: var(--color-white);
-}
-
-.ribbon_button {
-    display: flex;
-    justify-content: center;
 }
 
 .ribbon_button a {
@@ -239,14 +308,19 @@ input:focus {
 }
 
 
-/* Content Area */
+/*  Video og tekst (12 kolonner)  */
 .content_area {
     display: grid;
-    grid-template-columns: 420px 1fr;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0 var(--grid-gap);
     margin-top: 50px;
 }
 
 .content_area_info {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     padding-top: 40px;
 }
 
@@ -256,15 +330,18 @@ input:focus {
     padding: 40px 28px;
 }
 
+/* Dato, tider og adresse to og to under videoen */
 .content_area_info_text {
-    margin-top: 45px;
-    padding-left: 4px;
-    font-size: 25px;
-    line-height: 31px;
-}
-
-.content_area_info_text p {
-    margin-bottom: 31px;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: start;
+    gap: 20px 0;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 25px;
+    font-size: 17px;
+    line-height: 22px;
 }
 
 .content_area_info_text address {
@@ -275,7 +352,13 @@ input:focus {
     text-decoration: underline;
 }
 
+.map_link {
+    display: block;
+    color: var(--color-dark);
+}
+
 .content_area_text {
+    grid-column: 5 / span 8;
     display: flex;
     flex-direction: column;
     border-left: 3px solid var(--color-dark);
@@ -285,10 +368,10 @@ input:focus {
 }
 
 .content_area_text h2 {
+    margin-bottom: 35px;
     font-size: 28px;
     font-weight: 400;
     text-decoration: underline;
-    margin-bottom: 35px;
 }
 
 .content_area_text p {
@@ -299,44 +382,61 @@ input:focus {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-right: -15px;
+    /* Skubber linket ned i bunden */
     margin-top: auto;
     padding-top: 60px;
     font-size: 25px;
 }
 
 .content_area_link a {
+    padding: 0 8px;
+    border-radius: 5px;
     color: var(--color-dark);
+    transition: 0.3s ease-in-out;
 }
 
 .content_area_link a:hover {
-    color: var(--color-rød);
+    background-color: var(--color-rød);
+    color: var(--color-gul);
 }
 
 
-/* FAQ Section */
+/* FAQ */
 .faq {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 60px;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 40px var(--grid-gap);
     margin-top: 100px;
-    padding-top: 50px;
-    border-top: 3px solid var(--color-dark);
     /* Nemmere at læse for forældre og bedsteforældre */
     font-family: "Times New Roman", Times, serif;
 }
 
+.faq_heading {
+    grid-column: 1 / span 12;
+}
+
 .faq h2 {
-    grid-column: 1 / -1;
-    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 128px;
+    padding: 10px 8%;
+    background-color: var(--color-rød);
+    color: var(--color-white);
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    text-align: center;
+    font-size: 35px;
     font-weight: 400;
-    text-decoration: underline;
+}
+
+.faq_item {
+    grid-column: span 6;
 }
 
 .faq_item h3 {
+    margin-bottom: 10px;
     font-size: 24px;
     font-weight: 400;
-    margin-bottom: 10px;
 }
 
 .faq_item p {
@@ -345,84 +445,38 @@ input:focus {
 }
 
 
-/* Tilgængelighed */
-.site_header {
-    position: absolute;
-}
-
-main {
-    display: grid;
-    grid-template-columns: 100%;
-    gap: var(--grid-gap);
-}
-
-.skip_link {
-    position: absolute;
-    top: -100px;
-    left: 10px;
-    z-index: 2000;
-    padding: 10px 15px;
-    background-color: var(--color-white);
-    color: var(--color-dark);
-}
-
-.skip_link:focus {
-    top: 10px;
-}
-
-.visually_hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-.menu_close {
-    display: block;
-    width: 44px;
-    height: 44px;
-    margin-left: auto;
-    background: none;
-    border: none;
-    color: var(--color-white);
-    font-size: 40px;
-    cursor: pointer;
-}
-
-.mobile-menu button:focus {
-    outline-color: var(--color-white);
-}
-
-
-/* Hvid fokusramme på de røde baggrunde */
-.navigation a:focus,
-.navigation button:focus,
-.mobile-menu a:focus,
-.footer a:focus {
-    outline-color: var(--color-white);
-}
-
-
 /* Footer */
 .footer {
-    width: var(--width-full);
-    height: 254px;
-    margin-top: 160px;
-    background-color: var(--color-rød);
-    color: var(--color-white);
     display: flex;
     justify-content: center;
     align-items: center;
+    width: var(--width-full);
+    height: 254px;
+    margin-top: 230px;
+    background-color: var(--color-rød);
+    color: var(--color-white);
     font-family: "Inter", sans-serif;
+    position: relative;
+}
+
+/* Skattekisten står oven på footeren */
+.footer_treasure {
+    position: absolute;
+    right: 20px;
+    bottom: 100%;
+    width: 240px;
+    height: auto;
+    /* Overlap, så den ser ud til at hvile på footeren */
+    transform: translateY(50px);
+    pointer-events: none;
 }
 
 .footer_content {
-    width: var(--width-12col);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(12, 1fr);
     align-items: center;
+    gap: 0 var(--grid-gap);
+    width: var(--width-12col);
 }
 
 .footer a {
@@ -432,23 +486,22 @@ main {
 
 .footer a:hover {
     color: var(--color-gul);
-    
+}
+
+.footer_socials,
+.footer_logos,
+.footer_navigation {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
 }
 
 .footer_socials {
-    display: flex;
-    flex-direction: column;
     gap: 19px;
     font-size: 30px;
-    
-
 }
 
-.footer_socials_item {
-    display: flex;
-    align-items: center;
-}
-
+.footer_socials_item,
 .footer_socials_item a {
     display: flex;
     align-items: center;
@@ -456,71 +509,37 @@ main {
 
 .footer_socials_item span {
     display: flex;
-    font-size: 50px;
     margin-right: 71px;
+    font-size: 50px;
 }
 
 .footer_logos {
-    display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 30px;
+    gap: 16px;
 }
 
 .footer_logos img {
     display: block;
-}
-
-.footer_logo_skarntyden {
-    width: 303px;
-    height: 60px;
-    object-fit: contain;
-}
-
-.footer_logo_musikhuset {
-    width: 197px;
-    height: 65px;
-    object-fit: contain;
+    width: 260px;
+    height: auto;
 }
 
 .footer_navigation {
-    display: flex;
-    flex-direction: column;
     align-items: flex-end;
     gap: 3px;
     font-size: 20px;
 }
 
-/* Mindre skærme */
+
+/*  Mindre skærme (1240px og ned)  */
 @media (width <=1240px) {
     :root {
         --width-12col: 92%;
     }
 
-    .navigation {
-        padding-left: 30px;
-        padding-right: 30px;
-    }
-
-    .footer_socials {
-        font-size: 22px;
-    }
-
-    .footer_socials_item span {
+    .hero_title {
         font-size: 36px;
-        margin-right: 20px;
-    }
-
-    .footer_logos img {
-        max-width: 100%;
-    }
-
-    .footer_logo_skarntyden {
-        width: 220px;
-    }
-
-    .footer_navigation {
-        font-size: 16px;
     }
 
     .hero_title img {
@@ -528,450 +547,15 @@ main {
         height: 51px;
     }
 
-    .hero_title {
-        font-size: 36px;
-    }
-
     .ribbon_text {
         font-size: 24px;
     }
 
-    .content_area {
-        grid-template-columns: 360px 1fr;
-    }
-
-    .content_area_text {
-        padding-left: 30px;
-        font-size: 22px;
-        line-height: 30px;
-    }
-
-    .content_area_link {
-        margin-right: 0;
-    }
-}
-
-
-/* Telefon - efter Figma designet (402px) */
-@media (width <=768px) {
-    :root {
-        --width-12col: calc(100% - 30px);
-    }
-
-    /* Navigation */
-    .navigation {
-        height: 60px;
-        padding: 0 27px 0 15px;
-    }
-
-    .menu-container ul {
-        gap: 12px;
-    }
-
-    .menu-container a {
-        display: block;
-        padding: 6px 0;
-        font-size: 12px;
-    }
-
-    .hamburger-menu {
-        font-size: 34px;
-    }
-
-    /* Bånd med skygge, der følger hakkerne */
-    .ribbon {
-        position: relative;
-        isolation: isolate;
-        background: none;
-        clip-path: none;
-        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
-    }
-
-    .ribbon::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background-color: var(--color-rød);
-        clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
-    }
-
-    /* Footer */
-    .footer {
-        height: auto;
-        padding: 15px 0 21px;
-    }
-
-    .footer_content {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-        row-gap: 94px;
-    }
-
-    .footer_socials {
-        gap: 8px;
-        font-size: 10px;
-    }
-
-    .footer_socials_item span {
-        font-size: 24px;
-        margin-right: 4px;
-    }
-
-    .footer_logos {
-        /* Musikhuset øverst på telefon */
-        flex-direction: column-reverse;
-        justify-content: flex-end;
-        align-items: flex-end;
-        gap: 43px;
-        padding-top: 2px;
-    }
-
-    .footer_logo_skarntyden {
-        width: 90px;
-        height: 16px;
-    }
-
-    .footer_logo_musikhuset {
-        width: 90px;
-        height: 30px;
-    }
-
-    .footer_navigation {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 10px;
-    }
-
-    .footer_navigation a:nth-child(2) {
-        order: 1;
-    }
-
-    /* Hero Section */
-    .hero_title {
-        gap: 4px;
-        white-space: nowrap;
-        height: auto;
-        min-height: 32px;
-        margin-top: 92px;
-        margin-bottom: 28px;
-        /* Bliver mindre på smalle telefoner, så alt står på en linje */
-        font-size: min(20px, 4.9vw);
-    }
-
-    .hero_title img {
-        width: min(178px, 44vw);
-        height: 32px;
-    }
-
-    .hero_poster {
-        width: 256px;
-        height: 370px;
-        padding: 28px 20px;
-    }
-
-    /* Ribbon Section */
-    .ribbon {
-        height: 66px;
-        margin-top: 23px;
-        padding: 0 0 0 10px;
-    }
-
-    .ribbon_text {
-        font-size: 10px;
-    }
-
-    .ribbon_line {
-        height: 28px;
-    }
-
-    .ribbon_button a {
-        width: 100px;
-        height: 26px;
-        font-size: 10px;
-    }
-
-    /* Content Area */
-    .content_area {
-        grid-template-columns: 100%;
-        margin-top: 20px;
-    }
-
-    .content_area_info {
-        padding-top: 0;
-    }
-
-    .content_area_image {
-        width: 196px;
-        height: 285px;
-        margin: 0 auto;
-        padding: 22px 15px;
-    }
-
-    .content_area_info_text {
-        margin-top: 14px;
-        padding-left: 20px;
-        font-size: 20px;
-        line-height: 25px;
-    }
-
-    .content_area_info_text p {
-        margin-bottom: 25px;
-    }
-
-    .content_area_text {
-        border-left: none;
-        padding: 64px 0 0;
-        font-size: 20px;
-        line-height: 25px;
-    }
-
-    .content_area_text h2 {
-        font-size: 20px;
-        margin-bottom: 25px;
-    }
-
-    .content_area_text p {
-        margin-bottom: 25px;
-    }
-
-    .content_area_text p:last-of-type {
-        margin-bottom: 19px;
-    }
-
-    .content_area_link {
-        gap: 5px;
-        margin-right: 0;
-        padding: 0 24px 0 0;
-        font-size: 12px;
-        line-height: 15px;
-    }
-
-    /* FAQ Section - findes ikke i designet */
-    .faq {
-        grid-template-columns: 100%;
-        gap: 25px;
-        margin-top: 50px;
-        padding-top: 30px;
-    }
-
-    .faq h2 {
-        font-size: 22px;
-    }
-
-    .faq_item h3 {
-        font-size: 20px;
-    }
-
-    .faq_item p {
-        font-size: 18px;
-        line-height: 26px;
-    }
-
-    .footer {
-        margin-top: 45px;
-    }
-}
-
-/* Brugervenlighed på telefon: større tekst og trykflader */
-@media (width <=768px) {
-    .navigation {
-        padding-right: 22px;
-    }
-
-    /* Links ligger i burgermenuen på telefon */
-    .menu-container {
-        display: none;
-    }
-
-    .hamburger-menu {
-        padding: 5px;
-        font-size: 34px;
-    }
-
-    .footer_content {
-        row-gap: 24px;
-    }
-
-    .footer_socials {
-        gap: 0;
-        font-size: 14px;
-    }
-
-    .footer_socials_item a {
-        min-height: 44px;
-    }
-
-    .footer_socials_item span {
-        margin-right: 8px;
-    }
-
-    .footer_logos {
-        gap: 12px;
-        padding-top: 0;
-    }
-
-    .footer_logos a {
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-    }
-
-    .footer_navigation {
-        flex-wrap: wrap;
-        gap: 0 12px;
-        font-size: 13px;
-    }
-
-    .footer_navigation a {
-        padding: 14px 0;
-    }
-
-    .ribbon {
-        height: auto;
-        min-height: 76px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-
-    .ribbon_text {
-        white-space: normal;
-        text-align: center;
-        padding: 0 10px;
-        font-size: 14px;
-    }
-
-    .ribbon_button a {
-        width: 130px;
-        height: 44px;
-        font-size: 15px;
-    }
-
-    .content_area_info {
-        display: flex;
-        flex-direction: column;
-    }
-
-        .content_area_text {
-        padding-top: 40px;
-    }
-
-    .content_area_link {
-        padding-right: 0;
-        font-size: 17px;
-        line-height: 20px;
-    }
-
-    .content_area_link a {
-        padding: 12px 0;
-    }
-
-    .content_area_link span {
-        align-self: center;
-    }
-}
-
-/* Markant plakat og video på telefon */
-@media (width <=768px) {
-    .hero_poster {
-        --poster: min(92vw, 440px);
-        width: var(--poster);
-        height: calc(var(--poster) * 1.41);
-        padding: calc(var(--poster) * 0.109) calc(var(--poster) * 0.078);
-    }
-
-    .content_area_image {
-        --frame: min(86vw, 420px);
-        width: var(--frame);
-        height: calc(var(--frame) * 1.45);
-        padding: calc(var(--frame) * 0.111) calc(var(--frame) * 0.078);
-    }
-
-    .hero_poster,
-    .content_area_image {
-        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
-    }
-}
-
-/* 12 kolonne grid - computer og tablet */
-@media (width > 768px) {
-
-    /* Menuen flugter med gridets kanter */
-    .navigation {
-        padding-left: calc((100% - var(--width-12col)) / 2);
-        padding-right: calc((100% - var(--width-12col)) / 2);
-    }
-
-    .footer_content {
-        grid-template-columns: repeat(12, 1fr);
-        column-gap: var(--grid-gap);
-    }
-
-    .footer_socials,
-    .footer_logos,
-    .footer_navigation {
-        grid-column: span 4;
-    }
-
-    .content_area,
-    .faq {
-        grid-template-columns: repeat(12, 1fr);
-        column-gap: var(--grid-gap);
-    }
-
-    .content_area_info {
-        grid-column: 1 / span 4;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .content_area_text {
-        grid-column: 5 / span 8;
-    }
-
-    .content_area_link {
-        margin-right: 0;
-    }
-
-    .faq h2 {
-        grid-column: 1 / span 12;
-    }
-
-    .faq_item {
-        grid-column: span 6;
-    }
-}
-
-@media (width > 1240px) {
-    .hero {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        column-gap: var(--grid-gap);
-    }
-
-    .hero_title {
-        grid-column: 1 / span 12;
-    }
-
-    .hero_poster {
-        grid-column: 4 / span 6;
-        justify-self: center;
-    }
-}
-
-/* Mindre skærme: videoen skal kunne være i sine kolonner */
-@media (768px < width <= 1240px) {
     .content_area_info {
         grid-column: 1 / span 5;
     }
 
-    .content_area_text {
-        grid-column: 6 / span 7;
-    }
-
+    /* Videoen bliver mindre, så den kan være i sine kolonner */
     .content_area_image {
         width: 100%;
         max-width: 360px;
@@ -985,229 +569,272 @@ main {
     .content_area_image video {
         min-height: 0;
     }
-}
 
-/* Dato, tider og adresse to og to under videoen */
-.content_area_info .content_area_info_text {
-    display: grid;
-    grid-template-columns: auto auto;
-    row-gap: 20px;
-    justify-content: space-between;
-    align-items: start;
-    width: 100%;
-    max-width: 372px;
-    margin: 25px auto 0;
-    padding: 0;
-    font-size: 17px;
-    line-height: 22px;
-}
-
-.content_area_info .content_area_info_text > * {
-    margin: 0;
-}
-
-.content_area_info_text .map_link {
-    display: block;
-    color: var(--color-dark);
-}
-
-/* Footer på telefon - samme opbygning som på computer */
-@media (width <=768px) {
-    .footer {
-        padding: 25px 0;
-    }
-
-    .footer_content {
-        grid-template-columns: auto auto auto;
-        justify-content: space-between;
-        align-items: center;
-        row-gap: 0;
+    .content_area_text {
+        grid-column: 6 / span 7;
+        padding-left: 30px;
+        line-height: 30px;
     }
 
     .footer_socials {
-        font-size: 13px;
-    }
-
-    .footer_logos {
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .footer_logo_skarntyden {
-        width: min(110px, 28vw);
-        height: 20px;
-    }
-
-    .footer_logo_musikhuset {
-        width: min(100px, 26vw);
-        height: 33px;
-    }
-
-    .footer_navigation {
-        grid-column: auto;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-end;
-        gap: 0;
-        font-size: 12px;
-    }
-
-    .footer_navigation a {
-        padding: 10px 0;
-    }
-
-    .footer_navigation a:nth-child(2) {
-        order: 0;
-    }
-}
-
-/* Logoer i footeren: samme bredde og centreret over hinanden */
-.footer .footer_logos {
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-}
-
-.footer .footer_logos img {
-    width: 260px;
-    height: auto;
-}
-
-@media (width <=1240px) {
-    .footer .footer_logos img {
-        width: 210px;
-    }
-}
-
-@media (width <=768px) {
-    .footer .footer_content {
-        grid-template-columns: 1fr auto 1fr;
-    }
-
-    .footer .footer_logos {
-        gap: 4px;
-    }
-
-    .footer .footer_logos img {
-        width: min(150px, 37vw);
-        max-width: none;
-    }
-
-    .footer .footer_navigation {
-        justify-self: end;
-        font-size: 12px;
-        text-align: right;
-    }
-}
-
-/* FAQ overskrift som bånd - teksten er stadig Times New Roman */
-.faq {
-    border-top: none;
-    padding-top: 0;
-}
-
-.faq h2 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 128px;
-    padding: 10px 8%;
-    background-color: var(--color-rød);
-    color: var(--color-white);
-    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
-    text-align: center;
-    text-decoration: none;
-    font-size: 35px;
-}
-
-@media (width <=768px) {
-    .faq h2 {
-        position: relative;
-        isolation: isolate;
-        min-height: 76px;
-        background: none;
-        clip-path: none;
-        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
         font-size: 22px;
     }
 
-    .faq h2::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background-color: var(--color-rød);
-        clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    .footer_socials_item span {
+        margin-right: 20px;
+        font-size: 36px;
+    }
+
+    .footer_logos img {
+        width: 210px;
+        max-width: 100%;
+    }
+
+    .footer_navigation {
+        font-size: 16px;
     }
 }
 
-/* Burgerikonet skifter fra hvid til gul */
-.hamburger-menu {
-    transition: 0.3s;
-}
 
-.hamburger-menu:hover {
-    color: var(--color-gul);
-}
-
-/* Krydset i menuen skifter fra hvid til gul */
-.menu_close {
-    transition: 0.3s;
-}
-
-.menu_close:hover {
-    color: var(--color-gul);
-}
-
-/* Video og tekst flugter med gridets venstre kant */
-@media (width > 768px) {
-    .content_area .content_area_info {
-        align-items: flex-start;
-    }
-
-    .content_area .content_area_image {
-        margin-left: 0;
-    }
-
-    .content_area_info .content_area_info_text {
-        max-width: 360px;
-        margin-left: 0;
-        margin-right: 0;
-    }
-}
-
-/* Skattekisten står oven på footeren */
-.footer {
-    position: relative;
-}
-
-.footer_treasure {
-    position: absolute;
-    right: 20px;
-    bottom: 100%;
-    width: 240px;
-    height: auto;
-    /* Overlap, så den ser ud til at hvile på footeren */
-    transform: translateY(50px);
-    pointer-events: none;
-}
-
+/* Telefon (768px og ned) */
 @media (width <=768px) {
+    :root {
+        --width-12col: calc(100% - 30px);
+    }
+
+    /* Navigation: links ligger i burgermenuen */
+    .navigation {
+        height: 60px;
+        padding: 0 22px 0 15px;
+    }
+
+    .menu-container {
+        display: none;
+    }
+
+    .hamburger-menu {
+        padding: 5px;
+        font-size: 34px;
+    }
+
+    /* Hero */
+    .hero_title {
+        gap: 4px;
+        height: auto;
+        min-height: 32px;
+        margin-top: 92px;
+        margin-bottom: 28px;
+        white-space: nowrap;
+        /* Bliver mindre på smalle telefoner, så alt står på en linje */
+        font-size: min(20px, 5vw);
+    }
+
+    .hero_title img {
+        width: min(178px, 44vw);
+        height: 32px;
+    }
+
+    /* min() vælger den mindste værdi, så rammen passer til skærmen */
+    .hero_poster {
+        width: min(92vw, 440px);
+        height: min(130vw, 620px);
+        padding: min(10vw, 48px) min(7vw, 34px);
+    }
+
+    .hero_poster,
+    .content_area_image {
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .watermark {
+        display: none;
+    }
+
+    /* Bånd. Skyggen ligger på boksen udenom, så den følger hakkerne */
+    .ribbon_shadow,
+    .faq_heading {
+        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+    }
+
+    .ribbon {
+        height: auto;
+        min-height: 76px;
+        margin-top: 23px;
+        padding: 10px 20px;
+        /* Mindste afstand til stregen på smalle telefoner */
+        gap: 10px;
+    }
+
+    .ribbon_text {
+        white-space: normal;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .ribbon_line {
+        height: 28px;
+    }
+
+    .ribbon_button a {
+        width: 130px;
+        height: 44px;
+        font-size: 15px;
+    }
+
+    /* Video og tekst under hinanden */
+    .content_area {
+        grid-template-columns: 100%;
+        gap: 0;
+        margin-top: 20px;
+    }
+
+    .content_area_info {
+        grid-column: auto;
+        align-items: stretch;
+        padding-top: 0;
+    }
+
+    .content_area_image {
+        width: min(86vw, 420px);
+        max-width: none;
+        height: min(125vw, 610px);
+        aspect-ratio: auto;
+        overflow: visible;
+        margin: 0 auto;
+        padding: min(10vw, 47px) min(7vw, 33px);
+    }
+
+    .content_area_info_text {
+        max-width: 372px;
+        margin: 25px auto 0;
+    }
+
+    .content_area_text {
+        grid-column: auto;
+        border-left: none;
+        padding: 40px 0 0;
+        font-size: 20px;
+        line-height: 25px;
+    }
+
+    .content_area_text h2 {
+        margin-bottom: 25px;
+        font-size: 20px;
+    }
+
+    .content_area_text p {
+        margin-bottom: 25px;
+    }
+
+    .content_area_text .last_paragraph {
+        margin-bottom: 19px;
+    }
+
+    .content_area_link {
+        gap: 5px;
+        padding-top: 0;
+        font-size: 17px;
+        line-height: 20px;
+    }
+
+    /* Større trykflade */
+    .content_area_link a {
+        padding: 12px 8px;
+    }
+
+    .content_area_link span {
+        align-self: center;
+    }
+
+    /* FAQ i en kolonne */
+    .faq {
+        grid-template-columns: 100%;
+        gap: 25px;
+        margin-top: 50px;
+    }
+
+    .faq_heading,
+    .faq_item {
+        grid-column: auto;
+    }
+
+    .faq h2 {
+        min-height: 76px;
+        font-size: 22px;
+    }
+
+    .faq_item h3 {
+        font-size: 20px;
+    }
+
+    .faq_item p {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    /* Footer */
+    .footer {
+        height: auto;
+        margin-top: 140px;
+        padding: 25px 0;
+    }
+
     .footer_treasure {
         right: 0;
         width: 130px;
         transform: translateY(27px);
     }
 
-    footer.footer {
-        margin-top: 140px;
+    .footer_content {
+        grid-template-columns: 1fr auto 1fr;
+        justify-content: space-between;
+        gap: 0;
     }
-}
 
-@media (width > 768px) {
-    footer.footer {
-        margin-top: 230px;
+    .footer_socials,
+    .footer_logos,
+    .footer_navigation {
+        grid-column: auto;
+    }
+
+    .footer_socials {
+        gap: 0;
+        font-size: 13px;
+    }
+
+    .footer_socials_item a {
+        min-height: 44px;
+    }
+
+    .footer_socials_item span {
+        margin-right: 8px;
+        font-size: 24px;
+    }
+
+    .footer_logos {
+        gap: 4px;
+    }
+
+    .footer_logos a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .footer_logos img {
+        width: min(150px, 37vw);
+        max-width: none;
+    }
+
+    .footer_navigation {
+        justify-content: center;
+        justify-self: end;
+        gap: 0;
+        text-align: right;
+        font-size: 12px;
+    }
+
+    .footer_navigation a {
+        padding: 10px 0;
     }
 }
